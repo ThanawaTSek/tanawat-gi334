@@ -9,10 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 03dc2725a59c4bc45bb23104bc4f2fa4, type: 3}
+  m_Script: {fileID: 11500000, guid: 184372c5b773cdf488c13771aa76a10b, type: 3}
   m_Name: 13_TradeGoods
   m_EditorClassIdentifier: 
   id: 13
   productName: TradeGoods
   icons:
-  - {fileID: 21300000, guid: be2d6703a25759b4db97e76204ed0079, type: 3}
+  - {fileID: 21300000, guid: 71d484def9eb9224c99a797945799e79, type: 3}
+  startBid: 1
+  startAsk: 2

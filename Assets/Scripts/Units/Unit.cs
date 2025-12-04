@@ -1,4 +1,5 @@
 using UnityEngine;
+using static UnityEngine.GraphicsBuffer;
 
 public enum UnitType
 {
@@ -14,10 +15,12 @@ public enum UnitStatus
     Clearing,
     Building,
     WorkInField,
-    WorkInTown
+    WorkInTown,
+    Hidden,
+    ToBoard
 }
 
-public class Unit : MonoBehaviour
+public abstract class Unit : MonoBehaviour
 {
     [SerializeField]
     protected string unitName;
@@ -64,12 +67,24 @@ public class Unit : MonoBehaviour
     public Hex TargetHex { get { return targetHex; } set { targetHex = value; } }
 
     [SerializeField]
+    protected Hex destinationHex;
+    public Hex DestinationHex { get { return destinationHex; } set { destinationHex = value; } }
+
+    [SerializeField]
     protected bool isMoving = false;
     public bool IsMoving { get { return isMoving; } set { isMoving = value; } }
 
     [SerializeField]
     protected bool visible = false;
     public bool Visible { get { return visible; } set { visible = value; } }
+
+    [SerializeField]
+    protected Unit targetUnit;
+    public Unit TargetUnit { get { return targetUnit; } set { targetUnit = value; } }
+
+    [SerializeField]
+    protected int unitPrice;
+    public int UnitPrice { get { return unitPrice; } set { unitPrice = value; } }
 
     [Header("Unit")]
     [SerializeField]
@@ -84,8 +99,21 @@ public class Unit : MonoBehaviour
     [SerializeField]
     protected SpriteRenderer borderSprite;
 
+    [Header("Status")]
+    [SerializeField]
+    protected SpriteRenderer statusSprite;
+    public SpriteRenderer StatusSprite { get { return statusSprite; } }
+
+    [Header("Status Sprites")]
+    [SerializeField]
+    private Sprite[] statusSpritesList;
+    public Sprite[] StatusSpritesList { get { return statusSpritesList; } }
+
     [SerializeField]
     protected GameManager gameMgr;
+
+    [SerializeField]
+    protected UIManager uiMgr;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -98,7 +126,6 @@ public class Unit : MonoBehaviour
     {
         if (isMoving == true)
         {
-            //Debug.Log("Move");
             MoveToHex();
         }
 
@@ -125,12 +152,22 @@ public class Unit : MonoBehaviour
     {
         if (Input.GetMouseButtonDown(1))
         {
+            //Debug.Log($"To Move Hex:{curHex.X}, {curHex.Y}");
             if (gameMgr.CheckIfHexIsAdjacent(gameMgr.CurUnit.CurHex, curHex))
             {
                 if (faction == gameMgr.PlayerFaction)//same side unit
+                {
+                    //Debug.Log("True");
                     gameMgr.CurUnit.PrepareMoveToHex(curHex);
+                }
                 else//diff side unit
-                    Debug.Log($"{gameMgr.CurUnit} Attacks {unitName}");
+                {
+                    Debug.Log($"{gameMgr.CurUnit} tries to Attack {unitName}");
+                    if (curHex.MoveCost > movePoint)
+                        return;
+
+                    gameMgr.CurUnit.AttackUnit(curHex, this);
+                }
             }
         }
     }
@@ -139,30 +176,15 @@ public class Unit : MonoBehaviour
     {
         curHex = hex;
         curPos = hex.Pos;
+        if (!hex.UnitsInHex.Contains(this))
+            hex.UnitsInHex.Add(this);
     }
 
     public void ToggleBorder(bool flag, Color32 color)
     {
+        //Debug.Log($"{faction}:{unitName}-border:{flag}:{color}");
         borderSprite.gameObject.SetActive(flag);
         borderSprite.color = color;
-    }
-
-    public void ShowHideSprite(bool flag)
-    {
-        unitSprite.gameObject.SetActive(flag);
-        flagSprite.gameObject.SetActive(flag);
-    }
-
-    public void SetUnitToFrontLayerOrder()
-    {
-        unitSprite.sortingOrder = 5;
-        flagSprite.sortingOrder = 6;
-    }
-
-    public void SetUnitToNormalLayerOrder()
-    {
-        unitSprite.sortingOrder = 2;
-        flagSprite.sortingOrder = 3;
     }
 
     public virtual void PrepareMoveToHex(Hex target) //Begin to move by RC or AI auto movement
@@ -179,6 +201,8 @@ public class Unit : MonoBehaviour
 
         if (faction == gameMgr.PlayerFaction)
             gameMgr.LeaveSeenFogAroundUnit(this);
+
+        gameMgr.ShowFirstOfOtherUnit(curHex);
     }
 
     protected virtual void StayOnHex(Hex targetHex)
@@ -200,6 +224,9 @@ public class Unit : MonoBehaviour
             ToggleBorder(true, Color.green);
         }
         gameMgr.HideOtherLandUnits(this);
+
+        if (curHex == destinationHex)
+            destinationHex = null;
     }
 
     private void MoveToHex()
@@ -219,6 +246,88 @@ public class Unit : MonoBehaviour
 
             if (faction == gameMgr.PlayerFaction)
                 gameMgr.ClearDarkFogAroundEveryUnit(faction);
+        }
+    }
+
+    public void ShowHideSprite(bool flag)
+    {
+        unitSprite.gameObject.SetActive(flag);
+        flagSprite.gameObject.SetActive(flag);
+    }
+
+    public void SetUnitToFrontLayerOrder()
+    {
+        unitSprite.sortingOrder = 5;
+        flagSprite.sortingOrder = 6;
+    }
+
+    public void SetUnitToNormalLayerOrder()
+    {
+        unitSprite.sortingOrder = 2;
+        flagSprite.sortingOrder = 3;
+    }
+
+    public void CheckMoveToDestination()
+    {
+        if (destinationHex == null)
+            return;
+
+        Hex nextHex = null;
+
+        //Find destination hex
+        
+        Debug.Log($"dest:{destinationHex.X}, {destinationHex.Y}");
+        nextHex = HexCalculator.FindNextHexToGo(this, CurHex, destinationHex, gameMgr.AllHexes);
+
+        if (nextHex == null)
+            return;
+
+        PrepareMoveToHex(nextHex);
+    }
+
+    public void SetUnitDestination(Hex hex)
+    {
+        destinationHex = hex;
+    }
+
+    public void AttackUnit(Hex target, Unit defender) //Begin to Attack
+    {
+        //Debug.Log($"MoveCost-{target.MoveCost}");
+        //Debug.Log($"UnitMovementP-{movePoint}");
+        //Debug.Log("Attack");
+
+        if (target.MoveCost > movePoint)
+            return;
+
+        //isMoving = true;
+        targetHex = target;
+        targetUnit = defender;
+        //Debug.Log($"Target Pos:{targetHex.transform.position.x},{targetHex.transform.position.y}");
+
+        //Attack Animation
+
+        gameMgr.StartCombat(this, defender);
+    }
+
+    public void ChangeStatusIcon()
+    {
+        if (statusSprite == null)
+            return;
+
+        switch (unitStatus)
+        {
+            case UnitStatus.Clearing:
+                statusSprite.gameObject.SetActive(true);
+                statusSprite.sprite = statusSpritesList[0];
+                break;
+            case UnitStatus.Building:
+                statusSprite.gameObject.SetActive(true);
+                statusSprite.sprite = statusSpritesList[1];
+                break;
+            default:
+                statusSprite.gameObject.SetActive(false);
+                statusSprite.sprite = null;
+                break;
         }
     }
 }

@@ -1,10 +1,16 @@
+using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Town : MonoBehaviour
 {
     [SerializeField]
+    protected string townName;
+    public string TownName { get { return townName; } set { townName = value; } }
+
+    [SerializeField]
     protected Faction faction;
-    public Faction Faction { get { return faction; } }
+    public Faction Faction { get { return faction; } set { faction = value; } }
 
     [SerializeField]
     protected int visualRange;
@@ -48,7 +54,7 @@ public class Town : MonoBehaviour
     public int BellNum { get { return bellNum; } set { bellNum = value; } }
 
     [SerializeField]
-    protected GameManager gameManager;
+    protected GameManager gameMgr;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -64,8 +70,8 @@ public class Town : MonoBehaviour
 
     private void OnMouseDown()
     {
-        if (faction == gameManager.PlayerFaction)
-            gameManager.SetupCurrentTown(this);
+        if (faction == gameMgr.PlayerFaction)
+            gameMgr.SetupCurrentTown(this);
     }
 
     public void OnMouseOver()
@@ -73,12 +79,12 @@ public class Town : MonoBehaviour
         if (Input.GetMouseButtonDown(1))
         {
             //Debug.Log($"To Move Hex:{curHex.X}, {curHex.Y}");
-            if (gameManager.CheckIfHexIsAdjacent(gameManager.CurUnit.CurHex, curHex))
+            if (gameMgr.CheckIfHexIsAdjacent(gameMgr.CurUnit.CurHex, curHex))
             {
-                if (faction == gameManager.PlayerFaction)//same side unit
+                if (faction == gameMgr.PlayerFaction)//same side unit
                 {
                     //Debug.Log("True");
-                    gameManager.CurUnit.PrepareMoveToHex(curHex);
+                    gameMgr.CurUnit.PrepareMoveToHex(curHex);
                 }
                 else//diff side unit
                 {
@@ -90,7 +96,7 @@ public class Town : MonoBehaviour
 
     public void TownInit(GameManager gameMgr, Faction fact)
     {
-        gameManager = gameMgr;
+        this.gameMgr = gameMgr;
         faction = fact;
         flagSprite.sprite = fact.FlagIcon;
         townSprite.sprite = fact.TownIcon;
@@ -100,9 +106,8 @@ public class Town : MonoBehaviour
     {
         for (int i = 0; i < 16; i++)
         {
-            //Debug.Log($"town {faction}: accumulate {totalYieldThisTurn[i]} to WH:{warehouse[i]}");
+            //Debug.Log($"accumulate: {totalYieldThisTurn[i]} to warehouse: {warehouse[i]}");
             warehouse[i] += totalYieldThisTurn[i];
-            //Debug.Log($"WH Now:{warehouse[i]}");
         }
     }
 }

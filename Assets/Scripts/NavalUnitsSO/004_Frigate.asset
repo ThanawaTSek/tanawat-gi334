@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3dcb33453b463f04ca57ad536864684d, type: 3}
+  m_Script: {fileID: 11500000, guid: ba8c1019d0388f847af9b1064e696fdd, type: 3}
   m_Name: 004_Frigate
   m_EditorClassIdentifier: 
   unitName: Frigate
@@ -17,6 +17,7 @@ MonoBehaviour:
   strength: 16
   movePointMax: 6
   visualRange: 1
-  shipIcon: {fileID: 21300000, guid: 18ce455c4c6b28f45a3efefecbcd37e5, type: 3}
-  armed: 0
+  shipIcon: {fileID: 21300000, guid: 3f2f3790541f3714a8581e31c589024f, type: 3}
+  armed: 1
   cargoHoldNum: 4
+  price: 5000

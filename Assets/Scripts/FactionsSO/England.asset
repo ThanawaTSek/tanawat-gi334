@@ -9,12 +9,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7511c7b84d08a2498332b4c064f1bc1, type: 3}
+  m_Script: {fileID: 11500000, guid: 47f50154a1c0ff147b0bf81bc0748aa0, type: 3}
   m_Name: England
   m_EditorClassIdentifier: 
   nation: 0
   isEuropean: 1
   flagIcon: {fileID: 21300000, guid: 6e2c57d67f410a140a78ae2ee45d72e0, type: 3}
   shieldIcon: {fileID: 21300000, guid: 20f0a7ffff7fc8d4ca6beaed23b4ff4a, type: 3}
-  unitIcon: {fileID: 0}
-  townIcon: {fileID: 21300000, guid: 68a910725a05b8a4f8a9a945938a73b3, type: 3}
+  unitIcon: {fileID: 21300000, guid: 89a8c49b92aa2414f9a8183fc7f40170, type: 3}
+  townIcon: {fileID: 21300000, guid: 3aec28d904429dc489e7ebf8b4d64854, type: 3}
+  leaderSprite: {fileID: 21300000, guid: 2b8369e9de8fe7d49991af6f9887f500, type: 3}

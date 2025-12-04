@@ -1,7 +1,7 @@
-using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
+using TMPro;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 public class StockSlot : MonoBehaviour, IDropHandler
 {
@@ -30,19 +30,32 @@ public class StockSlot : MonoBehaviour, IDropHandler
     [SerializeField]
     private UIManager uiMgr;
 
+    [SerializeField]
+    private GameManager gameMgr;
+
+    [SerializeField]
+    private EuropeManager EUMgr;
+
     void Awake()
     {
         uiMgr = UIManager.instance;
+        gameMgr = GameManager.instance;
+        EUMgr = EuropeManager.instance;
     }
 
-    public void stockInit(int i, Town t)
+    public void stockInit(int i, Town t, bool Europe)
     {
         //Debug.Log($"stock Init:{i}");
 
         town = t;
         productId = i;
+        image.sprite = gameMgr.ProductData[i].icons[0];
         quantity = town.Warehouse[productId];
-        stockText.text = quantity.ToString();
+
+        if (Europe)
+            stockText.text = $"{EUMgr.EuropeStocks[i].BidPrice}/{EUMgr.EuropeStocks[i].AskPrice}";
+        else
+            stockText.text = quantity.ToString();
 
         if (stockDrag == null)
         {
@@ -57,9 +70,57 @@ public class StockSlot : MonoBehaviour, IDropHandler
 
     public void UpdateQuantityStock(int n)
     {
-        town.Warehouse[productId] += n;
-        quantity = town.Warehouse[productId];
-        stockText.text = quantity.ToString();
+        Debug.Log($"n: {n}");
+
+        if (uiMgr.InEurope)
+        {
+            EUMgr.EuropeStocks[productId].Quantity += n;
+            quantity = EUMgr.EuropeStocks[productId].Quantity;
+
+            //Check Price Change
+            stockText.text = $"{EUMgr.EuropeStocks[productId].BidPrice}/{EUMgr.EuropeStocks[productId].AskPrice}";
+        }
+        else
+        {
+            town.Warehouse[productId] += n;
+            quantity = town.Warehouse[productId];
+            stockText.text = quantity.ToString();
+        }
+    }
+
+    public void OnDrop(PointerEventData eventData)
+    {
+        GameObject obj = eventData.pointerDrag;
+        CargoDrag cargoDrag = obj.GetComponent<CargoDrag>();
+
+        if (cargoDrag == null)
+            return;
+
+        if (cargoDrag.Cargo.ProductID != productId)
+            return;
+
+        UpdateQuantityStock(cargoDrag.Cargo.Quantity);
+
+        cargoDrag.RemoveCargoListFromShip();
+
+        if (uiMgr.InEurope)
+        {
+            uiMgr.UpdateCargoSlots(cargoDrag.Ship, uiMgr.CargoSlotsEurope);
+            //Sell to market
+            gameMgr.PlayerFaction.Money += 
+                cargoDrag.Cargo.Quantity * EUMgr.EuropeStocks[productId].BidPrice;
+
+            uiMgr.UpdateMoneyEuropeText();
+        }
+        else
+        {
+            uiMgr.UpdateCargoSlots(cargoDrag.Ship, uiMgr.CargoSlots);
+        }
+
+        //Debug.Log("CargoDrag - On Drop - on StockSlot");
+        uiMgr.ToggleStockDragRaycast(true);
+
+        Destroy(obj);
     }
 
     public StockDrag GenerateStockDrag(int id, StockSlot slot)
@@ -81,33 +142,26 @@ public class StockSlot : MonoBehaviour, IDropHandler
             stockDrag.Image.raycastTarget = flag;
     }
 
-    public void OnDrop(PointerEventData eventData)
+    public void UpdateQuantityStockEU(int n)
     {
-        Debug.Log("1");
+        EUMgr.EuropeStocks[productId].Quantity += n;
+        quantity = EUMgr.EuropeStocks[productId].Quantity;
+        stockText.text = $"{EUMgr.EuropeStocks[productId].BidPrice}/{EUMgr.EuropeStocks[productId].AskPrice}";
+    }
 
-        GameObject obj = eventData.pointerDrag;
-        CargoDrag cargoDrag = obj.GetComponent<CargoDrag>();
+    public void stockInitEurope(int i)
+    {
+        //Debug.Log($"stock Init Europe:{i}");
 
-        if (cargoDrag == null)
-            return;
+        productId = i;
+        image.sprite = gameMgr.ProductData[i].icons[0];
 
-        Debug.Log("2");
+        quantity = EUMgr.EuropeStocks[productId].Quantity;
+        stockText.text = $"{EUMgr.EuropeStocks[productId].BidPrice}/{EUMgr.EuropeStocks[productId].AskPrice}";
 
-        if (cargoDrag.Cargo.ProductID != productId)
-            return;
-
-        Debug.Log("3");
-
-        UpdateQuantityStock(cargoDrag.Cargo.Quantity);
-
-        Debug.Log("4");
-
-        cargoDrag.RemoveCargoListFromShip();
-        uiMgr.UpdateCargoSlots(cargoDrag.Ship);
-
-        Debug.Log("CargoDrag - On Drop - on StockSlot");
-        uiMgr.ToggleStockDragRaycast(true);
-
-        Destroy(obj);
+        if (stockDrag == null)
+        {
+            stockDrag = GenerateStockDrag(productId, this);
+        }
     }
 }

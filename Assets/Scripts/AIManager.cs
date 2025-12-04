@@ -1,5 +1,5 @@
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
 
 public class AIManager : MonoBehaviour
 {
@@ -22,19 +22,6 @@ public class AIManager : MonoBehaviour
         
     }
 
-    private void AutoMoveToHex(Unit unit)
-    {
-        int n = Random.Range(0, 6);
-
-        Hex toGoHex = HexCalculator.FindHexByDir(unit.CurHex, (HexDirection)n, GameManager.instance.AllHexes);
-
-        if (toGoHex == null)
-            return;
-
-        unit.ShowHideSprite(true);
-        unit.PrepareMoveToHex(toGoHex);
-    }
-
     private IEnumerator EnemyUnitMoves()
     {
         foreach (Faction faction in GameManager.instance.Factions)
@@ -53,6 +40,7 @@ public class AIManager : MonoBehaviour
                 //Debug.Log($"{faction.Nation}: 1");
 
                 GameManager.instance.SelectAiUnit(unit);
+                UnitAI unitAI = unit.GetComponent<UnitAI>();
 
                 if (unit.Visible)
                     CameraController.instance.MoveCamera(unit.CurPos);
@@ -68,7 +56,7 @@ public class AIManager : MonoBehaviour
             }
         }
         GameManager.instance.GameTurn++;
-
+        
 
         //New Turn Dialog and Focus on Player's unit
 
@@ -76,7 +64,6 @@ public class AIManager : MonoBehaviour
         Cursor.visible = true;
         //Debug.Log("Release Mouse");
         //Debug.Log("New Turn");
-
         GameManager.instance.StartNewTurn();
     }
 
@@ -85,5 +72,40 @@ public class AIManager : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         StartCoroutine(EnemyUnitMoves());
+    }
+
+    private void AutoMoveToHex(Unit unit)
+    {
+        unit.ShowHideSprite(true);
+
+        if (unit.DestinationHex != null)
+            unit.CheckMoveToDestination();
+        else
+            RandomMoveOneHex(unit);
+    }
+
+    public void RandomMoveOneHex(Unit unit)
+    {
+        Hex anyHex = null;
+
+        int n = Random.Range(0, 6);
+
+        //Move
+        anyHex = HexCalculator.FindHexByDir(unit.CurHex, (HexDirection)n, GameManager.instance.AllHexes);
+
+        if (anyHex == null)
+            return;
+
+        switch (unit.UnitType)
+        {
+            case UnitType.Land:
+                LandUnit landUnit = (LandUnit)unit;
+                landUnit.PrepareMoveToHex(anyHex);
+                break;
+            case UnitType.Naval:
+                NavalUnit navalUnit = (NavalUnit)unit;
+                navalUnit.PrepareMoveToHex(anyHex);
+                break;
+        }
     }
 }

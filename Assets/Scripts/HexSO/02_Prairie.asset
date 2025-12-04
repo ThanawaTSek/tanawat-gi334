@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a62e26aa4fd5e7d4889e9cb3d1dc1830, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a14acda4ecdb1a4d96ef75c9f6d6386, type: 3}
   m_Name: 02_Prairie
   m_EditorClassIdentifier: 
   hexName: Prairie
@@ -23,5 +23,5 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 831b8c20a400e3f40904e371dd7e1e12, type: 3}
   - {fileID: 21300000, guid: cdc2078d4a7a5c54e9294ecc711d1b08, type: 3}
   - {fileID: 21300000, guid: ab273059617fd4541817e437feb5fc97, type: 3}
-  resourceYield: 0300000000000000050000000000000005000000050000000000000000000000
+  resourceYield: 0300000000000000000000000500000004000000040000000000000000000000
   moveCost: 1

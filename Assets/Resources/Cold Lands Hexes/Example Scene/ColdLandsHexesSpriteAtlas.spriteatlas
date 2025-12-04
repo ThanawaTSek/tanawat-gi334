@@ -69,10 +69,6 @@ SpriteAtlas:
     - {fileID: 2800000, guid: b182e2c192e8ebe44a08ed807c66e42c, type: 3}
     - {fileID: 2800000, guid: 478f81a4eaff7b94587117c799469761, type: 3}
     - {fileID: 2800000, guid: 0ca21d4977ad29a4b811f13279d350fb, type: 3}
-    - {fileID: 2800000, guid: 9f2e9e51d64083349847cc81d03e1d96, type: 3}
-    - {fileID: 2800000, guid: 9695be27a28e22b47af841545bf58f95, type: 3}
-    - {fileID: 2800000, guid: a1e0821356939824cbf62c3491463fe2, type: 3}
-    - {fileID: 2800000, guid: 2edb23c572ce88e46a7ce0761186bb2b, type: 3}
     - {fileID: 2800000, guid: 044723fb45720f445bc879c27830312f, type: 3}
     - {fileID: 2800000, guid: 6982d72ce07e4a84f95578ccf94ed73b, type: 3}
     - {fileID: 2800000, guid: 9bb20f0a522c6e44c8b18f7a8e5ccba2, type: 3}
@@ -120,7 +116,6 @@ SpriteAtlas:
     - 6c614b019a2398643a16e651c5a05e75: 21300000
     - c878e8118130af6438d90ecc085dcf71: 21300000
     - 15b02911c45836a4b8a8c152ba4efb0a: 21300000
-    - 9f2e9e51d64083349847cc81d03e1d96: 21300000
     - e792d3719cbd10b4e8b4f296beffd5c9: 21300000
     - b182e2c192e8ebe44a08ed807c66e42c: 21300000
     - 92e9b8d12c2b3cf409874d0c5d862b26: 21300000
@@ -131,7 +126,6 @@ SpriteAtlas:
     - c71963927a62933459606789f53c0a98: 21300000
     - 8abfc7f22352b6a4d87a7d9763d6c27b: 21300000
     - e687450362cef744684faaf8d4a7032d: 21300000
-    - a1e0821356939824cbf62c3491463fe2: 21300000
     - c5eddc2322a2329438f370a635f47223: 21300000
     - 394f3b43fd4840d43aefb9d89bcb7f99: 21300000
     - 2dfdf104f9636a1438c05f8d56bebbfc: 21300000
@@ -144,11 +138,9 @@ SpriteAtlas:
     - 287398353e291dc49b41b3a8c9fc68b0: 21300000
     - ec2f5b95a95c2ad46b1d4ae700975059: 21300000
     - 83733db5e78b0a8478114b45c4a54f31: 21300000
-    - 2edb23c572ce88e46a7ce0761186bb2b: 21300000
     - 0ca718c5d9817db45b4eb366839d46f8: 21300000
     - 6cec2c36e84a1e9439609728d3bf42da: 21300000
     - 9537a3e60336d914f889c96773ec204f: 21300000
-    - 9695be27a28e22b47af841545bf58f95: 21300000
     - eef22687bc5f0fc4b8e4599f29affaad: 21300000
     - c47de2b7803b6984787cc8340309b9cd: 21300000
     - cd02e9c75e59137488f9c9a9de504361: 21300000
@@ -196,7 +188,6 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 6c614b019a2398643a16e651c5a05e75, type: 3}
   - {fileID: 21300000, guid: c878e8118130af6438d90ecc085dcf71, type: 3}
   - {fileID: 21300000, guid: 15b02911c45836a4b8a8c152ba4efb0a, type: 3}
-  - {fileID: 21300000, guid: 9f2e9e51d64083349847cc81d03e1d96, type: 3}
   - {fileID: 21300000, guid: e792d3719cbd10b4e8b4f296beffd5c9, type: 3}
   - {fileID: 21300000, guid: b182e2c192e8ebe44a08ed807c66e42c, type: 3}
   - {fileID: 21300000, guid: 92e9b8d12c2b3cf409874d0c5d862b26, type: 3}
@@ -207,7 +198,6 @@ SpriteAtlas:
   - {fileID: 21300000, guid: c71963927a62933459606789f53c0a98, type: 3}
   - {fileID: 21300000, guid: 8abfc7f22352b6a4d87a7d9763d6c27b, type: 3}
   - {fileID: 21300000, guid: e687450362cef744684faaf8d4a7032d, type: 3}
-  - {fileID: 21300000, guid: a1e0821356939824cbf62c3491463fe2, type: 3}
   - {fileID: 21300000, guid: c5eddc2322a2329438f370a635f47223, type: 3}
   - {fileID: 21300000, guid: 394f3b43fd4840d43aefb9d89bcb7f99, type: 3}
   - {fileID: 21300000, guid: 2dfdf104f9636a1438c05f8d56bebbfc, type: 3}
@@ -220,11 +210,9 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 287398353e291dc49b41b3a8c9fc68b0, type: 3}
   - {fileID: 21300000, guid: ec2f5b95a95c2ad46b1d4ae700975059, type: 3}
   - {fileID: 21300000, guid: 83733db5e78b0a8478114b45c4a54f31, type: 3}
-  - {fileID: 21300000, guid: 2edb23c572ce88e46a7ce0761186bb2b, type: 3}
   - {fileID: 21300000, guid: 0ca718c5d9817db45b4eb366839d46f8, type: 3}
   - {fileID: 21300000, guid: 6cec2c36e84a1e9439609728d3bf42da, type: 3}
   - {fileID: 21300000, guid: 9537a3e60336d914f889c96773ec204f, type: 3}
-  - {fileID: 21300000, guid: 9695be27a28e22b47af841545bf58f95, type: 3}
   - {fileID: 21300000, guid: eef22687bc5f0fc4b8e4599f29affaad, type: 3}
   - {fileID: 21300000, guid: c47de2b7803b6984787cc8340309b9cd, type: 3}
   - {fileID: 21300000, guid: cd02e9c75e59137488f9c9a9de504361, type: 3}
@@ -271,7 +259,6 @@ SpriteAtlas:
   - hexForestPineSnowCoveredClearing00
   - hexPlainsColdRuin00
   - hexOceanIceBergs03
-  - hexMountainSnow00
   - hexSnowField02
   - hexHillsColdSnowTransition02
   - hexDirtCold01
@@ -282,7 +269,6 @@ SpriteAtlas:
   - hexSnowField03
   - hexHillsColdCave00
   - hexOceanIceBergs01
-  - hexMountainSnow02
   - hexHillsCold02
   - hexForestPineSnowCovered02
   - hexHillsCold01
@@ -295,11 +281,9 @@ SpriteAtlas:
   - hexDirtCold00
   - hexSnowFieldIcePalace00
   - hexOceanIceBergs02
-  - hexMountainSnow03
   - hexHillsCold03
   - hexPlainsColdSnowTransition02
   - hexForestPineSnowCovered00
-  - hexMountainSnow01
   - hexPlainsColdSnowCovered03
   - hexSnowFieldGiantSkeleton00
   - hexForestPineSnowTransitionClearing00

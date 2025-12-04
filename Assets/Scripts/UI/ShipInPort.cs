@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -11,14 +12,57 @@ public class ShipInPort : MonoBehaviour, IPointerClickHandler
     private NavalUnit navalUnit;
     public NavalUnit NavalUnit { get { return navalUnit; } set { navalUnit = value; } }
 
-    public void OnPointerClick(PointerEventData eventData)
+    [SerializeField]
+    private TMP_Text turnText;
+    public TMP_Text TurnText { get { return turnText; } set { turnText = value; } }
+
+    [SerializeField]
+    private ShipDrag shipDrag;
+
+    [SerializeField]
+    private UIManager uiMgr;
+
+    void Awake()
     {
-        Debug.Log("Click at ship");
+        uiMgr = UIManager.instance;
     }
 
-    public void UnitInit(NavalUnit navalUnit)
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        Debug.Log("Select Ship");
+
+        if (uiMgr.InEurope)
+            uiMgr.SetupSelectedShipsCargoSlotEurope(navalUnit);
+        else
+            uiMgr.SetupSelectedShipsCargoSlot(navalUnit);
+    }
+
+    public void UnitInit(NavalUnit navalUnit, bool genShipDrag)
     {
         unitImage.sprite = navalUnit.UnitSprite.sprite;
         this.navalUnit = navalUnit;
+
+        if (genShipDrag)
+        {
+            shipDrag = GenerateShipDrag(navalUnit);
+        }
+    }
+
+    public void UpdateTurnText(int turn)
+    {
+        turnText.gameObject.SetActive(true);
+        turnText.text = ($"{turn}\nTurn(s)");
+        turnText.color = Color.yellow;
+    }
+
+    public ShipDrag GenerateShipDrag(NavalUnit ship)
+    {
+        GameObject shipDragObj =
+            Instantiate(uiMgr.ShipDragPrefab, transform.position, Quaternion.identity, transform);
+
+        ShipDrag shipDrag = shipDragObj.GetComponent<ShipDrag>();
+        shipDrag.Init(ship);
+
+        return shipDrag;
     }
 }

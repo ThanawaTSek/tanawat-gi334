@@ -1,5 +1,5 @@
-using UnityEngine;
 using TMPro;
+using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using System.Collections.Generic;
@@ -59,7 +59,7 @@ public class TerrainSlot : MonoBehaviour, IDropHandler
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
@@ -73,6 +73,7 @@ public class TerrainSlot : MonoBehaviour, IDropHandler
         if (centerHex || hex.Labor != null)
             return;
 
+        //Debug.Log($"On Drop:{hex.X},{hex.Y}:{hex.HexType}");
         GameObject unitObj = eventData.pointerDrag;
         UnitDrag unitDrag = unitObj.GetComponent<UnitDrag>();
 
@@ -89,6 +90,43 @@ public class TerrainSlot : MonoBehaviour, IDropHandler
         hex.Labor = unitDrag.LandUnit;
 
         uiMgr.SelectProfession(this);
+    }
+
+    public void SelectYield(int i)
+    {
+        hex.YieldID = i;
+        AdjustActualYield();
+        Accumulate();
+    }
+
+    private void Accumulate()
+    {
+        gameMgr.CurTown.TotalYieldThisTurn[hex.YieldID] += actualYield[hex.YieldID];
+    }
+
+    private void SetupNormalYield()
+    {
+        for (int i = 0; i < 8; i++)
+        {
+            normalYield[i] = hex.ResourceYield[i]; //Data from Scriptable Object
+
+            if (i == 4 || i == 5) //Fur or Lumber
+            {
+                if (!hex.HasForest) //No forest
+                    normalYield[i] = 0;
+            }
+            else //Not Fur nor Lumber
+            {
+                if (hex.HasForest)
+                    normalYield[i] -= 2; //Reduce agriculture
+            }
+
+            if (hex.HasTown)
+                normalYield[i] = Mathf.CeilToInt(normalYield[i]/2f);
+
+            if (normalYield[i] < 0)
+                normalYield[i] = 0;
+        }
     }
 
     public void HexSlotInit(Hex hexData)
@@ -111,53 +149,6 @@ public class TerrainSlot : MonoBehaviour, IDropHandler
                 townImage.gameObject.SetActive(true);
             }
         }
-    }
-
-    public GameObject GenerateYieldIcon(int i)
-    {
-        GameObject yieldObj = Instantiate(uiMgr.YieldIconPrefab, yieldParent);
-        Image iconImg = yieldObj.GetComponent<Image>();
-
-        iconImg.sprite = gameMgr.ProductData[i].icons[0];
-
-        if (i == 0)
-        {
-            if (hex.HexType == HexType.Ocean)
-                iconImg.sprite = gameMgr.ProductData[0].icons[1];
-            else
-                iconImg.sprite = gameMgr.ProductData[0].icons[0];
-        }
-
-        return yieldObj;
-    }
-
-    public void GenerateYieldIcons(int id)
-    {
-        yieldText.text = actualYield[id].ToString();
-        yieldText.gameObject.SetActive(true);
-
-        for (int i = 0; i < actualYield[id]; i++)
-        {
-            GameObject iconobj = GenerateYieldIcon(id);
-            yieldIconList.Add(iconobj);
-        }
-        uiMgr.SetupParentSpacing(actualYield[id], yieldParent, 64, 250);
-    }
-
-    public void AdjustActualYield()
-    {
-        //Formula to Adjust NormalYield *
-
-        //convert normal Yield to actual yield
-        //actualYield[hex.YieldID] = normalYield[hex.YieldID];
-
-        ConvertNormalToActualYield(hex.YieldID);
-
-        //accumulate actual yield to total production
-        //gameMgr.CurTown.TotalYieldThisTurn[hex.YieldID] += actualYield[hex.YieldID];
-
-        //generate all yield icons in one hex
-        GenerateYieldIcons(hex.YieldID);
     }
 
     public void ReduceTownYield()
@@ -184,37 +175,54 @@ public class TerrainSlot : MonoBehaviour, IDropHandler
             uiMgr.UpdateTotalFoodIcons();
     }
 
-    private void SetupNormalYield()
+    public GameObject GenerateYieldIcon(int i)
     {
-        for (int i = 0; i < 8; i++)
+        GameObject yieldObj = Instantiate(uiMgr.YieldIconPrefab, yieldParent);
+        Image iconImg = yieldObj.GetComponent<Image>();
+
+        iconImg.sprite = gameMgr.ProductData[i].icons[0];
+
+        if (i == 0)//Food
         {
-            normalYield[i] = hex.ResourceYield[i];
-
-            if (i == 4 || i == 5) //Fur of Lumber
-            {
-                if (!hex.HasForest)
-                    normalYield[i] = 0;
-            }
-            else //Not Fur nor Lumber
-            {
-                if (hex.HasForest)
-                    normalYield[i] -= 2; //Reduce agriculture
-            }
-
-            if (hex.HasTown)
-                normalYield[i] = Mathf.CeilToInt(normalYield[i] / 2f);
-
-            if (normalYield[i] < 0)
-                normalYield[i] = 0;
+            if (hex.HexType == HexType.Ocean)
+                iconImg.sprite = gameMgr.ProductData[0].icons[1];//Fish
+            else
+                iconImg.sprite = gameMgr.ProductData[0].icons[0];//Corn
         }
+
+        return yieldObj;
     }
 
-    public void SelectYield(int i)
+    public void GenerateYieldIcons(int id)
     {
-        hex.YieldID = i;
-        //Debug.Log($"Y ID:{hex.YieldID}");
-        AdjustActualYield();
-        Accumulate();
+        //Debug.Log($"Gen Icon of id:{id}, quantiy:{actualYield[id]}");
+
+        yieldText.text = actualYield[id].ToString();
+        yieldText.gameObject.SetActive(true);
+
+        for (int i = 0; i < actualYield[id]; i++)
+        {
+            GameObject iconobj = GenerateYieldIcon(id);
+            yieldIconList.Add(iconobj);
+        }
+        uiMgr.SetupParentSpacing(actualYield[id], yieldParent, 64, 250);
+    }
+
+    public void AdjustActualYield()
+    {
+        ConvertNormalToActualYield(hex.YieldID);
+
+        //accumulate actual yield to total production
+        //Debug.Log($"Yield ID:{hex.YieldID}");
+        //Debug.Log($"Normal Yield:{normalYield[hex.YieldID]}");
+        //Debug.Log($"ID:{hex.YieldID}-Actual Yield:{actualYield[hex.YieldID]} plus to {gameMgr.CurTown.TotalYieldThisTurn[hex.YieldID]}");
+
+        //gameMgr.CurTown.TotalYieldThisTurn[hex.YieldID] += actualYield[hex.YieldID];
+
+        //Debug.Log($"Total Yield this turn:{gameMgr.CurTown.TotalYieldThisTurn[hex.YieldID]}");
+
+        //generate all yield icons in one hex
+        GenerateYieldIcons(hex.YieldID);
     }
 
     public void ConvertNormalToActualYield(int id)
@@ -222,22 +230,10 @@ public class TerrainSlot : MonoBehaviour, IDropHandler
         if (hex.YieldID == -1)
             return;
 
-        //Formula to Adjust NormalYield *
+        //Formula to Adjust NormalYield ***
 
-        //Debug.Log($"1. Actual:{actualYield[id]}-Normal:{normalYield[id]}");
 
         //convert normal Yield to actual yield
         actualYield[id] = normalYield[id];
-
-        //Debug.Log($"2. Actual:{actualYield[id]}-Normal:{normalYield[id]}");
-    }
-
-    private void Accumulate()
-    {
-        //Debug.Log($"3. Actual:{actualYield[hex.YieldID]}");
-
-        gameMgr.CurTown.TotalYieldThisTurn[hex.YieldID] += actualYield[hex.YieldID];
-
-        //Debug.Log($"4. TotalYield:{gameMgr.CurTown.TotalYieldThisTurn[hex.YieldID]}");
     }
 }

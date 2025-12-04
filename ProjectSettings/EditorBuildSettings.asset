@@ -7,13 +7,13 @@ EditorBuildSettings:
   m_Scenes:
   - enabled: 1
     path: Assets/Scenes/MainMenu.unity
-    guid: 25495733c81276243982f2db39a0b665
-  - enabled: 1
-    path: Assets/Scenes/SelectNation.unity
-    guid: f13e5a98481529549ae4b82f9eeb48d7
+    guid: 2939e192e11c92940bd088e67e9197dd
   - enabled: 1
     path: Assets/Scenes/Map01.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/SelectNation.unity
+    guid: b22f94d2bcaa5e04e9110a969c95f017
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -42,19 +42,19 @@ TagManager:
     uniqueID: 0
     locked: 0
   - name: Terrain
-    uniqueID: 3644012231
+    uniqueID: 3237807125
     locked: 0
   - name: Town
-    uniqueID: 1689960045
+    uniqueID: 1659524843
     locked: 0
   - name: Unit
-    uniqueID: 4227521009
+    uniqueID: 1005215691
     locked: 0
   - name: FogOfWar
-    uniqueID: 1243759663
+    uniqueID: 2000598697
     locked: 0
   - name: UI
-    uniqueID: 2769560093
+    uniqueID: 2415618173
     locked: 0
   m_RenderingLayers:
   - Default

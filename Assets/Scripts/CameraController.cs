@@ -27,7 +27,7 @@ public class CameraController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
@@ -46,6 +46,11 @@ public class CameraController : MonoBehaviour
         transform.position += dir * moveSpeed * Time.deltaTime;
     }
 
+    public void MoveCamera(Vector3 pos)
+    {
+        transform.position = new Vector3(pos.x, pos.y, -10f);
+    }
+
     public void ZoomInOut()
     {
         zoomModifier = -2f * Input.GetAxis("Mouse ScrollWheel");
@@ -57,10 +62,5 @@ public class CameraController : MonoBehaviour
 
         cam.orthographicSize += zoomModifier;
         cam.orthographicSize = Mathf.Clamp(cam.orthographicSize, 4, 10);
-    }
-
-    public void MoveCamera(Vector3 pos)
-    {
-        transform.position = new Vector3(pos.x, pos.y, -10f);
     }
 }

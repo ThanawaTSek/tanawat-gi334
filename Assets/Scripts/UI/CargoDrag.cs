@@ -35,16 +35,6 @@ public class CargoDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
         uiMgr = UIManager.instance;
     }
 
-    public void UpdateCargoText()
-    {
-        cargoText.text = cargo.Quantity.ToString();
-    }
-
-    public void CargoDragDeductQuantity()
-    {
-        ship.CargoList[cargoListId].Quantity = 0;
-    }
-
     public void CargoDragInit(NavalUnit ship, Sprite sprite, int id)
     {
         this.ship = ship;
@@ -67,6 +57,7 @@ public class CargoDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
 
         CargoDragDeductQuantity();
         //Debug.Log("CargoDrag - Begin Drag");
+
         uiMgr.ToggleStockDragRaycast(false);
     }
 
@@ -88,6 +79,16 @@ public class CargoDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
 
         //Debug.Log("CargoDrag - End Drag - Return");
         uiMgr.ToggleStockDragRaycast(true);
+    }
+
+    public void UpdateCargoText()
+    {
+        cargoText.text = cargo.Quantity.ToString();
+    }
+
+    public void CargoDragDeductQuantity()
+    {
+        ship.CargoList[cargoListId].Quantity = 0;
     }
 
     public void RemoveCargoListFromShip()

@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3dcb33453b463f04ca57ad536864684d, type: 3}
+  m_Script: {fileID: 11500000, guid: ba8c1019d0388f847af9b1064e696fdd, type: 3}
   m_Name: 005_ManOWar
   m_EditorClassIdentifier: 
   unitName: Man-O-War
@@ -18,5 +18,6 @@ MonoBehaviour:
   movePointMax: 6
   visualRange: 1
   shipIcon: {fileID: 21300000, guid: 64014fbbc8addf8418be567239ac37f7, type: 3}
-  armed: 0
+  armed: 1
   cargoHoldNum: 6
+  price: 20000

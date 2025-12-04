@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System;
 
 public enum Nation
 {
@@ -29,6 +30,14 @@ public class Faction : MonoBehaviour
     public bool IsEuropean { get { return isEuropean; } }
 
     [SerializeField]
+    private List<Town> towns = new List<Town>();
+    public List<Town> Towns { get { return towns; } set { towns = value; } }
+
+    [SerializeField]
+    private List<Unit> units = new List<Unit>();
+    public List<Unit> Units { get { return units; } set { units = value; } }
+
+    [SerializeField]
     private Transform townParent;
     public Transform TownParent { get { return townParent; } }
 
@@ -46,31 +55,27 @@ public class Faction : MonoBehaviour
 
     [SerializeField]
     private Sprite unitIcon;
-    public Sprite UnitIcon { get { return unitIcon; } }
+    public Sprite UnitIcon { get {return unitIcon; } }
 
     [SerializeField]
     private Sprite townIcon;
     public Sprite TownIcon { get { return townIcon; } }
 
     [SerializeField]
-    private List<Town> towns = new List<Town>();
-    public List<Town> Towns { get { return towns; } set { towns = value; } }
+    private int money = 1000;
+    public int Money { get { return money; } set { money = value; } }
 
     [SerializeField]
-    private List<Unit> units = new List<Unit>();
-    public List<Unit> Units { get { return units; } set { units = value; } }
+    private Sprite leaderSprite;
+    public Sprite LeaderSprite { get { return leaderSprite; } }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField]
+    private bool metByPlayer = false;
+    public bool MetByPlayer { get { return metByPlayer; } set { metByPlayer = value; } }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    [SerializeField]
+    private bool atPeaceWithPlayer = true;
+    public bool AtPeaceWithPlayer { get { return atPeaceWithPlayer; } set { atPeaceWithPlayer = value; } }
 
     public void FactionInit(FactionData data)
     {
@@ -80,5 +85,6 @@ public class Faction : MonoBehaviour
         shieldIcon = data.shieldIcon;
         unitIcon = data.unitIcon;
         townIcon = data.townIcon;
+        leaderSprite = data.leaderSprite;
     }
 }

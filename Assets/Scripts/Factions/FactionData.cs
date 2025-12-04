@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "FactionData", menuName = "Scriptable Objects/FactionData")]
@@ -9,4 +10,5 @@ public class FactionData : ScriptableObject
     public Sprite shieldIcon;
     public Sprite unitIcon;
     public Sprite townIcon;
+    public Sprite leaderSprite;
 }

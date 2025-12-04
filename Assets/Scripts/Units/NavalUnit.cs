@@ -1,5 +1,5 @@
-using System.Collections.Generic;
 using UnityEngine;
+using System.Collections.Generic;
 
 public enum NavalUnitType
 {
@@ -36,17 +36,30 @@ public class NavalUnit : Unit
     private GameObject passengerParent;
     public GameObject PassengerParent { get { return passengerParent; } }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    /*void Start()
+    public override void PrepareMoveToHex(Hex targetHex) //Begin to move by RC or AI auto movement
     {
-        
-    }*/
+        base.PrepareMoveToHex(targetHex);
 
-    // Update is called once per frame
-    /*void Update()
-    {
-        
-    }*/
+        if (targetHex.HexType != HexType.Ocean) //Land Hex
+        {
+            if (targetHex.HasTown) //If has town
+            {
+                //not our town
+                if (targetHex.Town.Faction != gameMgr.PlayerFaction)
+                    StayOnHex(curHex);
+            }
+            else //No town
+                StayOnHex(curHex);
+        }
+        else //Ocean Hex
+        {
+            if (curHex.HasTown) //There is our town in old hex
+            {
+                if (curHex.Town != null && curHex.Town.Faction == faction)
+                    gameMgr.CheckIfPassengerReadyToBoardShip(this, curHex, faction);
+            }
+        }
+    }
 
     public void UnitInit(GameManager gameMgr, Faction fact, NavalUnitData data)
     {
@@ -64,34 +77,28 @@ public class NavalUnit : Unit
         navalUnitType = data.navalUnitType;
         armed = data.armed;
         cargoHoldNum = data.cargoHoldNum;
+        unitPrice = data.price;
     }
 
     protected override void StayOnHex(Hex hex)
     {
         base.StayOnHex(hex);
 
-        foreach (LandUnit unit in passengers)
+        foreach (LandUnit passenger in passengers)
         {
-            unit.CurHex = hex;
-            unit.CurPos = hex.Pos;
-        }
-    }
+            passenger.CurHex.UnitsInHex.Remove(passenger);//remove passenger from old ocean hex
+            hex.UnitsInHex.Add(passenger);//add passenger to new ocean hex
 
-    public override void PrepareMoveToHex(Hex targetHex) //Begin to move by RC or AI auto movement
-    {
-        base.PrepareMoveToHex(targetHex);
-
-        if (targetHex.HexType != HexType.Ocean) //Land Hex
-        {
-            if (targetHex.HasTown) //If has town
-            {
-                //not our town
-                if (targetHex.Town.Faction != gameMgr.PlayerFaction)
-                    StayOnHex(curHex);
-            }
-            else //No town
-                StayOnHex(curHex);
+            passenger.CurHex = hex;
+            passenger.CurPos = hex.Pos;
         }
+        if (faction == gameMgr.PlayerFaction)
+            gameMgr.CheckUnmetFaction(this);
+
+        gameMgr.CheckShipToEurope();
+
+        if (destinationHex != null)
+            CheckMoveToDestination();
     }
 
     public int AddCargo(int id, Cargo newCargo)
@@ -116,7 +123,9 @@ public class NavalUnit : Unit
                 return cargoLeft;
             }
         }
-        //Debug.Log("Added Cargo");
+        Debug.Log("Added Cargo");
         return newCargo.Quantity;
     }
+
+
 }

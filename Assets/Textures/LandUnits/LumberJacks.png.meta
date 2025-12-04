@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 7f50ca7e6501cfd4b8285c246b0a58b5
+guid: d57b9fca9daaa48468e71939282856ba
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4738834323274606842
-    second: LumberJacks_0
+      213: 1688488041096847461
+    second: LumberJacks 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: LumberJacks_0
+      name: LumberJacks 1_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 62
-        width: 647
-        height: 865
+        x: 26
+        y: 95
+        width: 602
+        height: 803
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 607d9c75a474c3eb0800000000000000
-      internalID: -4738834323274606842
+      spriteID: 560a2196de6be6710800000000000000
+      internalID: 1688488041096847461
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      LumberJacks_0: -4738834323274606842
+      LumberJacks 1_0: 1688488041096847461
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

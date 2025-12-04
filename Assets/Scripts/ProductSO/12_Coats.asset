@@ -9,10 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 03dc2725a59c4bc45bb23104bc4f2fa4, type: 3}
+  m_Script: {fileID: 11500000, guid: 184372c5b773cdf488c13771aa76a10b, type: 3}
   m_Name: 12_Coats
   m_EditorClassIdentifier: 
   id: 12
   productName: Coats
   icons:
-  - {fileID: 21300000, guid: be2d6703a25759b4db97e76204ed0079, type: 3}
+  - {fileID: 21300000, guid: 7c3b1f5b5d7881d4fad8b069ce37f1c8, type: 3}
+  startBid: 15
+  startAsk: 16
